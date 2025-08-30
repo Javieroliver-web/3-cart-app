@@ -1,0 +1,19 @@
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { CartItem } from '../../Models/cartitem';
+
+@Component({
+  selector: 'cart',
+  imports: [],
+  templateUrl: './cart.component.html'
+})
+export class CartComponent {
+
+  @Input() items: CartItem[] = [];
+
+  @Output() idProductEmitter = new EventEmitter();
+
+  onDeleteCart(id: number) {
+    this.idProductEmitter.emit(id);
+  }
+
+}
