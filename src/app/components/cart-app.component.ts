@@ -4,10 +4,11 @@ import { Product } from '../Models/product';
 import { CatalogComponent } from './catalog/catalog.component';
 import { CartItem } from '../Models/cartitem';
 import { CartComponent } from './cart/cart.component';
+import { NavbarComponent } from './navbar/navbar.component';
 
 @Component({
   selector: 'cart-app',
-  imports: [CatalogComponent,CartComponent],
+  imports: [CatalogComponent,CartComponent, NavbarComponent],
   templateUrl: './cart-app.component.html'
 })
 export class CartAppComponent implements OnInit{
@@ -16,11 +17,17 @@ export class CartAppComponent implements OnInit{
 
   items: CartItem[] = [];
 
+  total: number = 0;
+
+  showCart: boolean = false;
+
   constructor(private service: ProductService) {
 
   }
   ngOnInit(): void {
     this.products = this.service.findAll();
+    this.items = JSON.parse(sessionStorage.getItem('cart') || '[]');
+    this.CalculateTotal();
   }
   onAddCart(product: Product) {
     const hasItem = this.items.find(item => item.product.id === product.id);
@@ -37,9 +44,25 @@ export class CartAppComponent implements OnInit{
     } else {
       this.items = [... this.items, {product: {...product}, quantity: 1}];
     }
+    this.CalculateTotal();
+    this.saveSession();
   }
 
   onDeleteCart(id: number): void {
     this.items = this.items.filter( item => item.product.id != id);
+    this.CalculateTotal();
+    this.saveSession();
+  }
+
+  CalculateTotal(): void {
+    this.total = this.items.reduce((accumulator, item) => accumulator + item.product.price * item.quantity, 0);
+  }
+
+  saveSession(): void {
+    sessionStorage.setItem('cart', JSON.stringify(this.items));
+  }
+  
+  openCart(): void {
+    this.showCart = !this.showCart;
   }
 }

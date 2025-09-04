@@ -9,6 +9,7 @@ import { CartItem } from '../../Models/cartitem';
 export class CartComponent {
 
   @Input() items: CartItem[] = [];
+  @Input() total = 0;
 
   @Output() idProductEmitter = new EventEmitter();
 
