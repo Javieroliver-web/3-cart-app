@@ -3,12 +3,13 @@ import { ProductService } from '../services/product.service';
 import { Product } from '../Models/product';
 import { CatalogComponent } from './catalog/catalog.component';
 import { CartItem } from '../Models/cartitem';
-import { CartComponent } from './cart/cart.component';
+import { CartModalComponent } from './cart-modal/cart-modal.component';
 import { NavbarComponent } from './navbar/navbar.component';
 
 @Component({
   selector: 'cart-app',
-  imports: [CatalogComponent,CartComponent, NavbarComponent],
+  standalone: true,
+  imports: [CatalogComponent,CartModalComponent, NavbarComponent],
   templateUrl: './cart-app.component.html'
 })
 export class CartAppComponent implements OnInit{
@@ -62,7 +63,7 @@ export class CartAppComponent implements OnInit{
     sessionStorage.setItem('cart', JSON.stringify(this.items));
   }
   
-  openCart(): void {
+  openCloseCart(): void {
     this.showCart = !this.showCart;
   }
 }

@@ -4,6 +4,7 @@ import { CartAppComponent } from './components/cart-app.component';
 
 @Component({
   selector: 'app-root',
+  standalone: true,
   imports: [RouterOutlet, CartAppComponent],
   templateUrl: './app.component.html'
 })

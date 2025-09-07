@@ -3,6 +3,7 @@ import { Product } from '../../Models/product';
 
 @Component({
   selector: 'product-card',
+  standalone: true,
   imports: [],
   templateUrl: './product-card.component.html'
 })

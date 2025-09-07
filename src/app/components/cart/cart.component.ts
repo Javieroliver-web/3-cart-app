@@ -3,6 +3,7 @@ import { CartItem } from '../../Models/cartitem';
 
 @Component({
   selector: 'cart',
+  standalone: true,
   imports: [],
   templateUrl: './cart.component.html'
 })

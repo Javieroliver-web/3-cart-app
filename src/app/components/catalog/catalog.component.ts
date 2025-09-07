@@ -4,6 +4,7 @@ import { ProductCardComponent } from '../product-card/product-card.component';
 
 @Component({
   selector: 'catalog',
+  standalone: true,
   imports: [ProductCardComponent],
   templateUrl: './catalog.component.html'
 })

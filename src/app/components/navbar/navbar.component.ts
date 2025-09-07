@@ -3,6 +3,7 @@ import { CartItem } from '../../Models/cartitem';
 
 @Component({
   selector: 'navbar',
+  standalone: true,
   imports: [],
   templateUrl: './navbar.component.html'
 })
